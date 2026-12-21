@@ -84,6 +84,7 @@
         </div>
         <div class="stats-line">${n.handsPlayed?`Eddig: ${n.handsPlayed} leosztás, ebből ${n.handsWon} nyert · legnagyobb pot ${U(n.biggestPot)} · ${n.gamesWon}/${n.gamesStarted} megnyert asztal`:`Kezdőstack 2 000 zseton, vakok 10/20.`}</div>
         <div class="foot-note">Csak virtuális zsetonok – nincs valódi pénz, fogadás vagy fizetés.<br>Internet nélkül is játszható; a játékállás ezen az eszközön mentődik.</div>
+        <div class="foot-note credit">© 2026 ignazio-dev · szabadon használható, nem kereskedelmi célra (PolyForm Noncommercial 1.0.0)</div>
       </div>`,W(`screen`).querySelectorAll(`.diff`).forEach(e=>e.addEventListener(`click`,()=>{t=e.dataset.d,W(`screen`).querySelectorAll(`.diff`).forEach(t=>t.classList.toggle(`sel`,t===e)),this.h.onSettings({difficulty:t})})),W(`m-new`).addEventListener(`click`,()=>{if(!e.save)return this.h.onNewGame(t);this.askConfirm(`Új játék`,`Biztosan új játékot kezdesz? A folyamatban lévő játék elveszik.`,`Új játék`,()=>this.h.onNewGame(t))}),W(`m-continue`)?.addEventListener(`click`,()=>this.h.onContinue()),W(`m-ranks`).addEventListener(`click`,()=>this.showRanks()),W(`m-settings`).addEventListener(`click`,()=>this.showSettings(!1))}renderGameOver(e,t){let n=e.players.find(e=>e.isHuman),r=e.humanWon;W(`screen`).innerHTML=`
       <div class="menu-inner">
         <div class="logo"><h1>${r?`Megnyerted az asztalt!`:`Kiestél`}</h1>

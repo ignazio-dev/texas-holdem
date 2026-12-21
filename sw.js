@@ -1,9 +1,9 @@
 /* Generálva: scripts/postbuild.mjs – ne szerkeszd kézzel. */
-const CACHE = 'holdem-5a60f159611c';
+const CACHE = 'holdem-b0bc4386a7ed';
 const ASSETS = [
   "./",
-  "./assets/index-C1kOBymT.css",
-  "./assets/index-CNbDeRKB.js",
+  "./assets/index-BPFrtEC5.css",
+  "./assets/index-CumbqGHk.js",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/icon-maskable-512.png",
