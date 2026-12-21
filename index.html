@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="hu">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#0d1a14" />
+    <meta name="description" content="Offline No-Limit Texas Hold'em öt számítógépes ellenféllel" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/png" href="./icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+    <title>Texas Hold'em</title>
+    <meta name="claude:search" content="Offline No-Limit Texas Hold'em pókerjáték hatfős asztalnál, öt számítógépes ellenféllel, virtuális zsetonokkal. A játékos dob, passzol, megad, emel vagy all-int mond, és egy segítségpanel mutatja a kéz erejét és a becsült nyerési esélyt. Sötétzöld kaszinóasztal, programból rajzolt kártyák és zsetonok, mobilra is." />
+    <script type="module" crossorigin src="./assets/index-CQQulVeQ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CUf4aR-j.css">
+  </head>
+  <body>
+    <div id="app" class="app" data-screen="menu">
+      <header class="topbar">
+        <button class="icon-btn" id="btn-menu" aria-label="Menü" title="Menü (Esc)">
+          <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+        </button>
+        <div class="tb-info">
+          <span class="tb-item" id="tb-blinds">Vakok –</span>
+          <span class="tb-sep">·</span>
+          <span class="tb-item" id="tb-hand">#–</span>
+          <span class="tb-sep">·</span>
+          <span class="tb-item tb-diff" id="tb-diff">–</span>
+        </div>
+        <div class="tb-bank" title="Zsetonjaid">
+          <span class="chip-dot"></span><b id="tb-stack">–</b>
+        </div>
+        <button class="icon-btn" id="btn-help" aria-label="Segítségpanel" title="Segítségpanel (H)">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M9.5 9.3a2.6 2.6 0 0 1 5 .9c0 1.8-2.5 2.2-2.5 3.8M12 17.2v.3" /></svg>
+        </button>
+        <button class="icon-btn" id="btn-sound" aria-label="Hang be/ki" title="Hang (M)">
+          <svg viewBox="0 0 24 24" class="ic-on"><path d="M4 10v4h4l5 4V6L8 10H4zM16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" /></svg>
+          <svg viewBox="0 0 24 24" class="ic-off"><path d="M4 10v4h4l5 4V6L8 10H4zM17 9l5 6M22 9l-5 6" /></svg>
+        </button>
+      </header>
+
+      <main class="stage">
+        <div class="table-wrap" id="table-wrap">
+          <div class="table" aria-hidden="true">
+            <div class="rim"></div>
+            <div class="felt"><div class="felt-line"></div><div class="felt-logo">TEXAS HOLD'EM</div></div>
+          </div>
+          <div class="center" id="center">
+            <div class="pot" id="pot"><span class="pot-chips" id="pot-chips"></span><span class="pot-label">Pot</span><b id="pot-amt">0</b></div>
+            <div class="board" id="board"></div>
+            <div class="center-msg" id="center-msg"></div>
+          </div>
+          <div id="seats"></div>
+          <div class="fx-layer" id="fx"></div>
+        </div>
+        <aside class="help-panel" id="help" aria-live="polite"></aside>
+      </main>
+
+      <footer class="controls" id="controls">
+        <div class="hero-line">
+          <span class="hero-hand" id="hero-hand"></span>
+          <span class="hero-status" id="hero-status"></span>
+        </div>
+        <div class="raise-panel" id="raise-panel" hidden>
+          <div class="quick" id="quick"></div>
+          <div class="slider-row">
+            <button class="step" id="r-minus" aria-label="Csökkentés">−</button>
+            <input type="range" id="r-slider" min="0" max="100" step="1" aria-label="Emelés összege" />
+            <button class="step" id="r-plus" aria-label="Növelés">+</button>
+          </div>
+        </div>
+        <div class="actions" id="actions">
+          <button class="act act-fold" id="a-fold">Dob</button>
+          <button class="act act-call" id="a-call">Passz</button>
+          <button class="act act-raise" id="a-raise">Emel</button>
+          <button class="act act-allin" id="a-allin">All-in</button>
+        </div>
+        <div class="next-row" id="next-row" hidden>
+          <button class="act act-next" id="a-next">Következő leosztás</button>
+        </div>
+      </footer>
+
+      <div class="result" id="result" hidden></div>
+      <div class="screen" id="screen"></div>
+      <div class="modal-back" id="modal" hidden></div>
+      <div class="toast" id="toast" role="status"></div>
+    </div>
+  </body>
+</html>
